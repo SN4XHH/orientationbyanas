@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test du Nouveau Design | OrientationPro</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/results.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">🧠</span>
+                <span class="brand-text">OrientationPro - Test Design</span>
+            </div>
+            <a href="index.html" class="nav-link">Retour à l'accueil</a>
+        </div>
+    </nav>
+
+    <!-- Test Section -->
+    <main class="test-section">
+        <div class="container">
+            <div class="test-controls">
+                <h1>Test du Nouveau Design des Résultats</h1>
+                <p>Cette page permet de tester le nouveau design cohérent avec le reste du site.</p>
+                
+                <div class="test-buttons">
+                    <button onclick="generateTestData(1)" class="btn btn-primary">Test Profil 1 (DG)</button>
+                    <button onclick="generateTestData(2)" class="btn btn-primary">Test Profil 2 (Financier)</button>
+                    <button onclick="generateTestData(3)" class="btn btn-primary">Test Profil 3 (RH)</button>
+                    <button onclick="generateTestData(4)" class="btn btn-primary">Test Profil 4 (Commercial)</button>
+                </div>
+                
+                <div class="test-buttons">
+                    <button onclick="generateTestData(5)" class="btn btn-primary">Test Profil 5 (Marketing)</button>
+                    <button onclick="generateTestData(6)" class="btn btn-primary">Test Profil 6 (Production)</button>
+                    <button onclick="generateTestData(7)" class="btn btn-primary">Test Profil 7 (IT)</button>
+                    <button onclick="generateTestData(8)" class="btn btn-primary">Test Profil 8 (Admin)</button>
+                </div>
+                
+                <div class="test-buttons">
+                    <button onclick="clearTestData()" class="btn btn-secondary">Effacer les données</button>
+                    <button onclick="goToResults()" class="btn btn-primary">Voir les résultats</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand">
+                        <span class="brand-icon">🧠</span>
+                        <span class="brand-text">OrientationPro</span>
+                    </div>
+                    <p class="footer-description">
+                        Test de personnalité professionnelle pour découvrir votre carrière idéale.
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 OrientationPro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts/main.js"></script>
+    <script>
+        // Fonction pour générer des données de test
+        function generateTestData(dominantProfile) {
+            const answers = [];
+            
+            // Générer 40 réponses avec le profil dominant
+            for (let i = 1; i <= 40; i++) {
+                // 60% de chance d'avoir le profil dominant, 40% de chance d'avoir un autre profil
+                const isDominant = Math.random() < 0.6;
+                const type = isDominant ? dominantProfile : Math.floor(Math.random() * 8) + 1;
+                
+                answers.push({
+                    questionId: i,
+                    type: type.toString()
+                });
+            }
+            
+            // Sauvegarder les données
+            const testData = { answers: answers };
+            localStorage.setItem('testAnswers', JSON.stringify(testData));
+            
+            console.log(`Données de test générées pour le profil ${dominantProfile}:`, testData);
+            alert(`Données de test générées pour le profil ${dominantProfile} ! Vous pouvez maintenant voir les résultats.`);
+        }
+        
+        // Fonction pour effacer les données de test
+        function clearTestData() {
+            localStorage.removeItem('testAnswers');
+            localStorage.removeItem('personalityTestResults');
+            alert('Données de test effacées !');
+        }
+        
+        // Fonction pour aller aux résultats
+        function goToResults() {
+            window.location.href = 'results.html';
+        }
+    </script>
+    
+    <style>
+        .test-controls {
+            text-align: center;
+            padding: var(--space-3xl) 0;
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            margin: var(--space-xl) 0;
+        }
+        
+        .test-controls h1 {
+            font-size: 2rem;
+            margin-bottom: var(--space-lg);
+            color: var(--text);
+        }
+        
+        .test-controls p {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .test-buttons {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .test-buttons .btn {
+            min-width: 150px;
+        }
+        
+        @media (max-width: 768px) {
+            .test-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .test-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</body>
+</html>
